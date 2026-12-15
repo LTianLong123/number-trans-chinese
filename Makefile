@@ -15,4 +15,4 @@ clean:
 	rm -f $(TARGET)
 
 watch:
-	@ls *.c | entr make run
+	@ls *.c | entr -c make run
