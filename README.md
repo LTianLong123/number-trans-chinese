@@ -2,6 +2,8 @@
 
 A simple tool that transform integer number into Chinese number.
 
+Only use number from 0 to 9999 for now.
+
 ## Build aependencies
 
 **Debian / Ubuntu**
@@ -27,6 +29,10 @@ make
 ```sh
 ./numbertranschinese
 ```
+
+Use command `./numbertranschinese -h` to learn more information.
+
+Use command `./numbertranschinese -s` to use simple mode, which is not show prompt information.
 
 ## License
 
