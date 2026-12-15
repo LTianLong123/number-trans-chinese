@@ -1,9 +1,23 @@
 #include <stdio.h>
+#include <unistd.h>
 
 #define ZH_NUMS_LEN 10 // Chinese number total
 
-int main(void)
+// print help message
+static void print_usage(const char *prog)
 {
+	printf("Usage: %s [-hs]", prog);
+	printf("\n");
+	printf("Options:\n");
+	printf("  -h    show help information\n");
+	printf("  -s    simple mode(only print result)\n");
+}
+
+int main(int argc, char *argv[])
+{
+	// init Options
+	int opt_s = 0;
+
 	// init number
 	int number			= 0;
 	int number_first	= 0;
@@ -39,9 +53,37 @@ int main(void)
 	char *zh_place_hundred	= "";
 	char *zh_place_thousand = "";
 
+	// Options setting
+	for (int i = 1; i < argc; i++)
+	{
+		const char *arg = argv[i];
+		if (arg[0] != '-' || arg[1] == '\0' || arg[2] != '\0')
+		{
+			fprintf(stderr, "Useless option: %s\n", arg);
+			fprintf(stderr, "Use '%s -h' to learn how to use\n", argv[0]);
+			return 1;
+		}
+		switch (arg[1])
+		{
+			case 's':
+				opt_s = 1;
+				break;
+			case 'h':
+				print_usage(argv[0]);
+				return 0;
+			default:
+				fprintf(stderr, "Useless option: %s\n", arg);
+				fprintf(stderr, "Use '%s -h' to learn how to use\n", argv[0]);
+				return 1;
+		}
+	}
+
 	// input number
-	printf("[Number range: from 0 to 9999]\n");
-	printf("Input number(int): ");
+	if (opt_s != 1)
+	{
+		printf("[Number range: from 0 to 9999]\n");
+		printf("Input number(int): ");
+	}
 	scanf("%d", &number);
 
 	// way to get numbers, chinese numbers, and chinese number place
@@ -62,7 +104,11 @@ int main(void)
 	{
 		if (number < 10)
 		{
-			printf("Chinese number: %s\n", zh_num_first);
+			if (opt_s != 1)
+			{
+				printf("Chinese number: ");
+			}
+			printf("%s\n", zh_num_first);
 		} else if (number < 100)
 		{
 			if (number_tenth == 1)
@@ -73,7 +119,11 @@ int main(void)
 			{
 				zh_num_first = "";
 			}
-			printf("Chinese number: %s%s%s\n", zh_num_tenth, zh_place_tenth, zh_num_first);
+			if (opt_s != 1)
+			{
+				printf("Chinese number: ");
+			}
+			printf("%s%s%s\n", zh_num_tenth, zh_place_tenth, zh_num_first);
 		} else if (number < 1000)
 		{
 			if (number_tenth == 0 && number_first == 0)
@@ -89,7 +139,11 @@ int main(void)
 			{
 				zh_num_first = "";
 			}
-			printf("Chinese number: %s%s%s%s%s\n",
+			if (opt_s != 1)
+			{
+				printf("Chinese number: ");
+			}
+			printf("%s%s%s%s%s\n",
 				   zh_num_hundred, zh_place_hundred, zh_num_tenth, zh_place_tenth, zh_num_first);
 		} else if (number < 10000)
 		{
@@ -137,7 +191,11 @@ int main(void)
 				// 1 - x - x - 0
 				zh_num_first = "";
 			}
-			printf("Chinese number: %s%s%s%s%s%s%s\n",
+			if (opt_s != 1)
+			{
+				printf("Chinese number: ");
+			}
+			printf("%s%s%s%s%s%s%s\n",
 				   zh_num_thousand, zh_place_thousand,
 				   zh_num_hundred, zh_place_hundred,
 				   zh_num_tenth, zh_place_tenth, zh_num_first);
